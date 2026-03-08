@@ -290,7 +290,17 @@ const trees = generateTrees();
 				}
 
 				if (horizontal !== 0 || vertical !== 0) {
-					if (Math.abs(horizontal) > Math.abs(vertical)) {
+					if (horizontal !== 0 && vertical !== 0) {
+						if (horizontal < 0 && vertical < 0) {
+							playerFacingDirection = "up-left";
+						} else if (horizontal > 0 && vertical < 0) {
+							playerFacingDirection = "up-right";
+						} else if (horizontal < 0 && vertical > 0) {
+							playerFacingDirection = "down-left";
+						} else {
+							playerFacingDirection = "down-right";
+						}
+					} else if (horizontal !== 0) {
 						playerFacingDirection = horizontal < 0 ? "left" : "right";
 					} else {
 						playerFacingDirection = vertical < 0 ? "up" : "down";
@@ -494,7 +504,7 @@ const trees = generateTrees();
   }
 
 			let loadedAssets = 0;
-			const totalAssets = 5;
+			const totalAssets = 9;
 			function onAssetLoaded() {
 				loadedAssets += 1;
 				if (loadedAssets === totalAssets) {

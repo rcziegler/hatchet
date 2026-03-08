@@ -1,6 +1,14 @@
 /** RCZDevelopments 2026 */
 
-export type FacingDirection = "left" | "right" | "up" | "down";
+export type FacingDirection =
+  | "left"
+  | "right"
+  | "up"
+  | "down"
+  | "up-left"
+  | "up-right"
+  | "down-left"
+  | "down-right";
 
 function createPlayerSvg(direction: FacingDirection): string {
   const indicatorByDirection: Record<FacingDirection, string> = {
@@ -8,6 +16,10 @@ function createPlayerSvg(direction: FacingDirection): string {
     down: "M18 22 L28 42 L38 22 Z",
     left: "M34 18 L14 28 L34 38 Z",
     right: "M22 18 L42 28 L22 38 Z",
+    "up-left": "M20 36 L16 20 L36 24 Z",
+    "up-right": "M20 24 L40 20 L36 36 Z",
+    "down-left": "M16 36 L36 32 L20 20 Z",
+    "down-right": "M20 32 L40 36 L36 20 Z",
   };
 
   const eyeByDirection: Record<FacingDirection, { x: number; y: number }> = {
@@ -15,6 +27,10 @@ function createPlayerSvg(direction: FacingDirection): string {
     down: { x: 28, y: 32 },
     left: { x: 24, y: 28 },
     right: { x: 32, y: 28 },
+    "up-left": { x: 24, y: 24 },
+    "up-right": { x: 32, y: 24 },
+    "down-left": { x: 24, y: 32 },
+    "down-right": { x: 32, y: 32 },
   };
 
   const eye = eyeByDirection[direction];
@@ -44,12 +60,25 @@ const treeSvg = `
 `;
 
 export const getPlayerSvgs = (): Record<FacingDirection, HTMLImageElement> => {
-  const directions: FacingDirection[] = ["left", "right", "up", "down"];
+  const directions: FacingDirection[] = [
+    "left",
+    "right",
+    "up",
+    "down",
+    "up-left",
+    "up-right",
+    "down-left",
+    "down-right",
+  ];
   const playerImages = {
     left: new Image(),
     right: new Image(),
     up: new Image(),
     down: new Image(),
+    "up-left": new Image(),
+    "up-right": new Image(),
+    "down-left": new Image(),
+    "down-right": new Image(),
   };
 
   for (const direction of directions) {

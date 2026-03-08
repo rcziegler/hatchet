@@ -2,7 +2,8 @@
 
 import { activeKeys } from "./src/handler.ts";
 import {
-  getPlayerSvg,
+	getPlayerSvgs,
+	type FacingDirection,
   getTreeSvg
  } from "./src/svgs.ts"
 
@@ -139,8 +140,9 @@ function generateTrees() {
 
 const trees = generateTrees();
   
-  const playerImage = getPlayerSvg();
+	const playerImages = getPlayerSvgs();
   const treeImage = getTreeSvg();
+	let playerFacingDirection: FacingDirection = "down";
 
   const player = {
     x: world.width / 2 - 28,
@@ -288,6 +290,12 @@ const trees = generateTrees();
 				}
 
 				if (horizontal !== 0 || vertical !== 0) {
+					if (Math.abs(horizontal) > Math.abs(vertical)) {
+						playerFacingDirection = horizontal < 0 ? "left" : "right";
+					} else {
+						playerFacingDirection = vertical < 0 ? "up" : "down";
+					}
+
 					const magnitude = Math.hypot(horizontal, vertical);
 					const normalizedX = horizontal / magnitude;
 					const normalizedY = vertical / magnitude;
@@ -396,7 +404,9 @@ const trees = generateTrees();
 
 				drawables.sort((itemA, itemB) => itemA.sortY - itemB.sortY);
 				for (const drawable of drawables) {
-					const image = drawable.type === "player" ? playerImage : treeImage;
+					const image = drawable.type === "player"
+						? playerImages[playerFacingDirection]
+						: treeImage;
 					context.drawImage(image, drawable.x, drawable.y, drawable.width, drawable.height);
 				}
 				context.restore();
@@ -484,7 +494,7 @@ const trees = generateTrees();
   }
 
 			let loadedAssets = 0;
-			const totalAssets = 2;
+			const totalAssets = 5;
 			function onAssetLoaded() {
 				loadedAssets += 1;
 				if (loadedAssets === totalAssets) {
@@ -493,7 +503,9 @@ const trees = generateTrees();
 				}
 			}
 
-			playerImage.addEventListener("load", onAssetLoaded);
+			for (const playerImage of Object.values(playerImages)) {
+				playerImage.addEventListener("load", onAssetLoaded);
+			}
 			treeImage.addEventListener("load", onAssetLoaded);
 }
 

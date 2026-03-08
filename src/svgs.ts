@@ -1,6 +1,24 @@
 /** RCZDevelopments 2026 */
 
-const playerSvg = `
+export type FacingDirection = "left" | "right" | "up" | "down";
+
+function createPlayerSvg(direction: FacingDirection): string {
+  const indicatorByDirection: Record<FacingDirection, string> = {
+    up: "M18 34 L28 14 L38 34 Z",
+    down: "M18 22 L28 42 L38 22 Z",
+    left: "M34 18 L14 28 L34 38 Z",
+    right: "M22 18 L42 28 L22 38 Z",
+  };
+
+  const eyeByDirection: Record<FacingDirection, { x: number; y: number }> = {
+    up: { x: 28, y: 24 },
+    down: { x: 28, y: 32 },
+    left: { x: 24, y: 28 },
+    right: { x: 32, y: 28 },
+  };
+
+  const eye = eyeByDirection[direction];
+  return `
   <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
     <defs>
       <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -9,10 +27,11 @@ const playerSvg = `
       </linearGradient>
     </defs>
     <circle cx="28" cy="28" r="22" fill="url(#g)"/>
-    <path d="M18 34 L28 14 L38 34 Z" fill="#e5e7eb"/>
-    <circle cx="28" cy="28" r="4" fill="#111827"/>
+    <path d="${indicatorByDirection[direction]}" fill="#e5e7eb"/>
+    <circle cx="${eye.x}" cy="${eye.y}" r="4" fill="#111827"/>
   </svg>
 `;
+}
 
 const treeSvg = `
   <svg xmlns="http://www.w3.org/2000/svg" width="64" height="80" viewBox="0 0 64 80">
@@ -24,16 +43,26 @@ const treeSvg = `
   </svg>
 `;
 
-export const getPlayerSvg = (): HTMLImageElement => {
-  const playerImage = new Image();
-  playerImage.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(playerSvg);  
+export const getPlayerSvgs = (): Record<FacingDirection, HTMLImageElement> => {
+  const directions: FacingDirection[] = ["left", "right", "up", "down"];
+  const playerImages = {
+    left: new Image(),
+    right: new Image(),
+    up: new Image(),
+    down: new Image(),
+  };
 
-  return playerImage
-}
+  for (const direction of directions) {
+    playerImages[direction].src =
+      "data:image/svg+xml;charset=utf-8," + encodeURIComponent(createPlayerSvg(direction));
+  }
+
+  return playerImages;
+};
 
 export const getTreeSvg = (): HTMLImageElement => {
   const treeImage = new Image();
   treeImage.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(treeSvg);    
   
   return treeImage;
-}
+};

@@ -1,6 +1,6 @@
 {
   "tasks": {
-    "dev": "deno run --watch=main.ts,bundle.ts,styles.css,src --watch-exclude='**/dist/**' --allow-read --allow-write --allow-net --allow-env --allow-run bundle.ts",
+    "dev": "deno run --watch=main.ts,bundle.ts,styles.css,index.html,src --watch-exclude='**/dist/**' --allow-read --allow-write --allow-net --allow-env --allow-run bundle.ts",
     "bundle": "deno run --allow-read --allow-write --allow-net --allow-env --allow-run bundle.ts",
     "serve": "deno run --allow-net --allow-read jsr:@std/http/file-server --port 8000 ."
   },

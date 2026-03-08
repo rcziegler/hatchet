@@ -1,8 +1,23 @@
-<html>
-<head>
-<title></title>
-</head>
-<body>
-Hello World!
-</body>
-</html>
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Canvas + SVG Movement</title>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+    <main class="app">
+      <h1>Hatchet v0.0.1</h1>
+			<div class="canvas-wrap">
+				<canvas id="game" width="900" height="520" aria-label="Game canvas"></canvas>
+				<div id="inventory-panel" class="inventory-panel" hidden aria-hidden="true">
+					<h2>Inventory</h2>
+					<p>Use WASD to move the player around the canvas.</p>
+					<p>Click on the canvas to toggle this info panel.</p>
+				</div>
+			</div>
+    </main>
+		<script type="module" src="./dist/main.js"></script>
+  </body>
+  </html>
